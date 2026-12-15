@@ -9,3 +9,5 @@ I authorize Remote Desktop Commander, Windows PowerShell and Windows UI Automati
 If the tool requires another confirmation, review and confirm only the same scope. Repeated approval does not expand authority or increase the send limit. If the target or text changes before sending, stop and request new approval. If a send was attempted or its outcome is unknown, verify read-only only; never resend.
 
 This approval applies to the specified sending client only; no additional client or parallel writer is authorized.
+
+For multiple chats, use a new approval for each exact target and message. An approved workflow plan is not approval for future sends.

@@ -1,10 +1,12 @@
-# ChatGPT Windows UIA Workflow — v1.7 experimental guide
+# ChatGPT Windows UIA Workflow — v1.8 experimental guide
 
 [ภาษาไทย / Thai guide](README-TH.md) · [English agent prompt](AGENT-INIT-EN.txt) · [English approval](APPROVAL-EN.txt)
 
 This is a documented experiment for sending one approved message between chat windows and observing a reply through Windows UI Automation (UIA), using Remote Desktop Commander (MCP) and Windows PowerShell. It is not a direct model API integration, autonomous agent service, universal application controller, or ready-made message sender.
 
 > For Claude, Gemini, Antigravity and other AI clients, see section 11 for native Remote MCP connection options and qualification limits.
+
+> For multi-chat coordination from the chat interface, see section 13.
 
 ## Quick start
 
@@ -302,4 +304,29 @@ $matchesComposer[0].Current.HasKeyboardFocus
 `$nodes` must be the fresh descendants of the single owner-confirmed document, not all windows. The example does not type, focus, invoke or submit. `PREFLIGHT-READONLY.ps1` retains its generic class-prefix parameter for candidate discovery; a prefix match alone is not final identity evidence. Do not use fixed PID, HWND or RuntimeId from another run. Recheck the exact target, idle state, unchanged full approved message, foreground and focus immediately before the single authorized commit. After an actual or possible Invoke, only reconcile read-only: distinguish the outgoing message, empty composer and independent correlated reply; a return value or exit code alone is not delivery evidence.
 
 For logs, retain the stage, error, whether Invoke was reached, actual process completion and readback result. Remove private conversation names, message bodies, device identifiers and local paths before public sharing. No extensions, global keyboard injection, security changes, or extra retry are required by these fixes.
+
+## 13. Coordinating several chats from the chat interface
+
+This is a proposed workflow built on the observed one-shot messaging experiment, not a validated autonomous multi-agent system. It does not expand the scope or send limit of an existing approval.
+
+### Start in a normal chat
+
+1. Connect RDC and pair the device as in sections 2–3. Open a coordinator chat and the intended worker chats on Windows yourself. Use distinct names, such as A-Plan, B-Build and C-Review, or names of your choice. No extensions are needed.
+2. Attach the README and AGENT-INIT-EN.txt to the coordinator. Ask it to discover only authorized windows and conversations read-only, propose a room list and roles, and not send anything yet. If a room is missing or ambiguous, open or identify it yourself and recheck. Do not guess or inspect unrelated private conversations.
+3. Assign a goal and roles: for example, A plans, B implements within an authorized workspace, and C reviews independently. The coordinator keeps a simple table of verified room, role, task, status and evidence. Do not create a new service or queue.
+4. Have the coordinator propose the exact message to A with a fresh unique task marker. Confirm the device, application, window, conversation and message using APPROVAL-EN.txt before typing and one send. Verify the sent message and correlated reply.
+5. Once A replies, prepare only authorized relevant material for B; show the new full message and request separate approval for B. Repeat for C or any corrective handoff. Approval for A does not authorize B or C.
+6. Consolidate replies and evidence in the coordinator. Separate verified work, reported but unverified work and blocked tasks. If the target changes, a draft exists, the room is busy or the send is uncertain, hold that route and reconcile the original attempt. Never resend or switch senders to bypass a restriction.
+
+### Copyable prompts for the chat interface
+
+- “Make this chat the coordinator. Propose roles for A to plan, B to implement and C to review. Discover only the rooms I authorize, read-only. Do not send yet.”
+- “Prepare an assignment for A with a fresh task marker. Show me the exact target and full message for approval before one send, then observe its reply.”
+- “Use A's observed result to prepare a task for B. Exclude unrelated information. Show the full message and request new approval before sending.”
+- “Have C independently review B's result. Propose the message and authorized evidence, request approval before sending, and consolidate the result here.”
+- “Summarize A/B/C statuses, task markers, evidence, blockers and remaining checks. Do not equate acknowledgment with completion.”
+
+### Status and limits
+
+Track PLANNED / APPROVAL_REQUIRED / HOLD_NO_SEND / HOLD_POSSIBLE_DRAFT / UI_MESSAGE_OBSERVED / COMPLETE_ONE_SHOT / RECONCILE_ONLY per send. Separately track TASK_ACKNOWLEDGED / TASK_REPORTED / TASK_VERIFIED for the work itself. Acknowledgment is not proof of completion. Only one UI-writing actor at a time, even across different chats; each send needs its own approval. No unattended wake, unbounded loops or automatic retry. This is not proof of universal app support. For other AI providers, follow section 11 and qualify each target separately.
 

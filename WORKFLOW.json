@@ -1,5 +1,5 @@
 {
-  "schema": "chatgpt-windows-uia-workflow-v1.7",
+  "schema": "chatgpt-windows-uia-workflow-v1.8",
   "mode": "ONE_SHOT_ONLY",
   "states": [
     {
@@ -165,5 +165,30 @@
     "parallelWritersAllowed": false,
     "unresolvedAttemptHandoffAllowed": false,
     "note": "Documentation only; no runtime enforcement or per-client isolation."
+  },
+  "multiChatCoordination": {
+    "status": "PROPOSED_NOT_END_TO_END_QUALIFIED",
+    "mode": "SERIAL_OWNER_APPROVED_ONE_SHOT",
+    "readOnlyAuthorizedRoomDiscovery": true,
+    "roles": [
+      "coordinator",
+      "planner",
+      "implementer",
+      "reviewer"
+    ],
+    "perTargetAndMessageApproval": true,
+    "oneUiWriter": true,
+    "taskMarkerRequired": true,
+    "deliveryAndTaskEvidenceSeparate": true,
+    "taskStatuses": [
+      "TASK_ACKNOWLEDGED",
+      "TASK_REPORTED",
+      "TASK_VERIFIED"
+    ],
+    "automaticRetry": false,
+    "unattendedWake": false,
+    "newServiceOrQueue": false,
+    "onAmbiguity": "HOLD_NO_SEND",
+    "onUncertainSubmission": "RECONCILE_ONLY"
   }
 }
