@@ -1,0 +1,169 @@
+{
+  "schema": "chatgpt-windows-uia-workflow-v1.7",
+  "mode": "ONE_SHOT_ONLY",
+  "states": [
+    {
+      "state": "REQUESTED",
+      "guard": "Read-only initiation; scope and fresh marker; no send authorization",
+      "next": "ROUTE_SELECTED",
+      "onFailure": "HOLD_NO_SEND"
+    },
+    {
+      "state": "ROUTE_SELECTED",
+      "guard": "Verified authorized device and interactive Windows session",
+      "next": "TARGET_VERIFIED",
+      "onFailure": "HOLD_NO_SEND"
+    },
+    {
+      "state": "TARGET_VERIFIED",
+      "guard": "Correct app and exact existing document; owner confirms exact target whether AI proposed or owner specified",
+      "next": "COMPOSER_EMPTY",
+      "onFailure": "HOLD_NO_SEND"
+    },
+    {
+      "state": "COMPOSER_EMPTY",
+      "guard": "Empty or verified placeholder, no existing draft, no busy or unknown state",
+      "next": "OWNER_SEND_APPROVED",
+      "onFailure": "HOLD_NO_SEND"
+    },
+    {
+      "state": "OWNER_SEND_APPROVED",
+      "guard": "Owner approves exact device, room and full message for this attempt before typing; tool approval separately when required; no prior Invoke",
+      "next": "FOREGROUND_VERIFIED",
+      "onFailure": "HOLD_NO_SEND"
+    },
+    {
+      "state": "FOREGROUND_VERIFIED",
+      "guard": "Restore and re-read; target HWND foreground",
+      "next": "FOCUS_VERIFIED",
+      "onFailure": "HOLD_NO_SEND"
+    },
+    {
+      "state": "FOCUS_VERIFIED",
+      "guard": "Focused element matches exact composer",
+      "next": "DRAFT_VERIFIED",
+      "onFailure": "HOLD_NO_SEND"
+    },
+    {
+      "state": "DRAFT_VERIFIED",
+      "guard": "Exact draft; separate inside/outside text nodes; no prior send",
+      "next": "SEND_INVOKED_ONCE",
+      "onFailure": "HOLD_POSSIBLE_DRAFT"
+    },
+    {
+      "state": "SEND_INVOKED_ONCE",
+      "guard": "Exactly one authorized commit; no automatic retry",
+      "next": "UI_MESSAGE_OBSERVED",
+      "onFailure": "RECONCILE_ONLY"
+    },
+    {
+      "state": "UI_MESSAGE_OBSERVED",
+      "guard": "Exact sent text outside composer; draft cleared",
+      "next": "RESPONSE_OBSERVED",
+      "onFailure": "RECONCILE_ONLY"
+    },
+    {
+      "state": "RESPONSE_OBSERVED",
+      "guard": "Fresh correlated assistant response in exact target context, not the outgoing user message",
+      "next": "COMPLETE_ONE_SHOT",
+      "onFailure": "UI_MESSAGE_OBSERVED (if sent text verified; otherwise RECONCILE_ONLY)"
+    }
+  ],
+  "recovery": {
+    "preInvokeOnly": true,
+    "exactOwnedDraft": true,
+    "requireNoPriorInvokeEvidence": true,
+    "insideDraft": 1,
+    "outsideDraft": 0,
+    "unknown": 0,
+    "automaticRetry": false
+  },
+  "sendLimitPerAuthorizedAttempt": 1,
+  "unattended": false,
+  "newQueue": false,
+  "stableHostIdentityProven": false,
+  "toolPolicy": {
+    "browserExtensionsAllowed": false,
+    "browserConnectorAllowed": false,
+    "unapprovedAddonsAllowed": false,
+    "agentInstallationAllowed": false,
+    "fallbackToUnapprovedTools": false,
+    "onUnavailable": "HOLD_NO_SEND",
+    "note": "Declarative guidance only; not runtime enforcement."
+  },
+  "targetSelection": {
+    "aiMayProposeAuthorizedTestRoom": true,
+    "ownerMaySpecifyRoom": true,
+    "ownerMustConfirmExactRoom": true,
+    "inspectUnrelatedRooms": false,
+    "ownerMustConfirmExactAppAndWindow": true
+  },
+  "approval": {
+    "exactDeviceRoomMessage": true,
+    "beforeTyping": true,
+    "toolApprovalSeparate": true,
+    "repeatApprovalDoesNotIncreaseAuthorityOrSendLimit": true,
+    "uncertainSendNeverRetry": true
+  },
+  "pendingToolResult": {
+    "followOriginalPidOrCallId": true,
+    "newSideEffectCallWhileUnknown": false,
+    "useActualAvailableToolSchema": true
+  },
+  "applicationCompatibility": {
+    "mode": "PER_APP_READ_ONLY_QUALIFICATION",
+    "testedOriginal": "ChatGPT one-shot evidence as described in guide",
+    "additionalObservation": "Window-root read-only access: ChatGPT, Antigravity, Edge on one Windows machine; no end-to-end claim for new hosts",
+    "reuseOtherAppSelectors": false,
+    "concurrentUiWriters": false,
+    "unknownAppOrControl": "HOLD_NO_SEND",
+    "backgroundRead": "Only if provider exposes target and tools permit"
+  },
+  "diagnostics": {
+    "compareToolAvailabilityAndSchema": true,
+    "compareShellAndCommandErrors": true,
+    "powershellNestedExpansionObserved": true,
+    "rootCauseOfOtherAgentFailuresProven": false,
+    "readOnlyComparisonFirst": true,
+    "noRetryIfUnknown": true,
+    "observedLiveHandoff": {
+      "date": "2026-12-15",
+      "host": "ChatGPT Dot conversation in Edge on Windows",
+      "targetGuardFailure": true,
+      "exactChangedPropertyKnown": false,
+      "focusGuardFailure": true,
+      "dynamicClassTokensObserved": true,
+      "classBeforeFocus": "ProseMirror",
+      "classAfterFocus": "ProseMirror ProseMirror-focused",
+      "remediation": "Fresh scoped discovery, exact class token, one qualified composer, confirmed focus; preserve all guards",
+      "oneInvokeReturned": true,
+      "outgoingMessageObserved": true,
+      "emptyComposerObserved": true,
+      "separateAcknowledgmentObserved": true,
+      "independentForegroundProbePerformed": false,
+      "fileTransferVerified": false,
+      "publicationVerified": false
+    }
+  },
+  "remoteMcpCompatibility": {
+    "endpoint": "https://mcp.desktopcommander.app/mcp",
+    "transport": "streamable_http",
+    "auth": "OAuth 2.0",
+    "ownerConfigAndConsent": true,
+    "separateClientAuthorization": true,
+    "sharedDeviceVerifyPerClient": true,
+    "nativeConfigOnly": true,
+    "extensionInstallAllowed": false,
+    "proxyFallbackAllowed": false,
+    "milestones": [
+      "CONNECTOR_AUTHORIZED",
+      "DEVICE_VISIBLE",
+      "READ_ONLY_PREFLIGHT",
+      "TARGET_QUALIFIED"
+    ],
+    "crossProviderDeliveryVerified": false,
+    "parallelWritersAllowed": false,
+    "unresolvedAttemptHandoffAllowed": false,
+    "note": "Documentation only; no runtime enforcement or per-client isolation."
+  }
+}

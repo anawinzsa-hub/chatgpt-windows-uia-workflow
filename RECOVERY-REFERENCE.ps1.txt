@@ -1,0 +1,30 @@
+# REFERENCE ONLY — no sending action. Adapt inside an authorized one-shot operator.
+# Inputs must be the exact verified composer and current matching Text nodes within
+# the verified document. If the target changes or data is unreadable: HOLD.
+# Do not use $matches: PowerShell automatic variable $Matches is case-insensitive.
+# Prior test used this ancestor technique, with 1 inside / 0 outside.
+
+$walker=[System.Windows.Automation.TreeWalker]::RawViewWalker
+$id=$edits[0].GetRuntimeId() -join ','
+if(!$id){throw 'NO_RUNTIME_ID'}
+$inside=0;$outside=0;$unknown=0
+foreach($m in $exactTextNodes){
+ try{
+  $cur=$m;$found=$false;$terminated=$false
+  for($i=0;$i -lt 64 -and $null -ne $cur;$i++){
+   $currentId=$cur.GetRuntimeId() -join ','
+   if(!$currentId){throw 'NO_RUNTIME_ID'}
+   if($currentId -ceq $id){$found=$true;break}
+   $cur=$walker.GetParent($cur)
+   if($null -eq $cur){$terminated=$true;break}
+  }
+  if($found){$inside++}elseif($terminated){$outside++}else{$unknown++}
+ }catch{$unknown++}
+}
+[pscustomobject]@{insideDraft=$inside;outsideDraft=$outside;unknown=$unknown}|ConvertTo-Json -Compress
+if($inside -ne 1 -or $outside -ne 0 -or $unknown -ne 0){throw 'HOLD_POSSIBLE_PRIOR_SEND'}
+# This is NOT enough by itself to authorize sending.
+# Verify same attempt, permission, no prior Invoke, exact full draft, correct target,
+# foreground, focus and enabled send button before any separately approved commit.
+# A separately authorized commit must occur at most once.
+# After any possible Invoke, reconcile read-only; never automatically retry.

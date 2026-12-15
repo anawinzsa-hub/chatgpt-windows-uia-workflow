@@ -1,0 +1,11 @@
+Use only after the AI proposes the exact target and full test message. Fill in or confirm real values before submitting.
+
+I confirm the device: [actual device name or ID]
+I confirm the application and window: [actual verified application/window]
+I confirm the receiving conversation (the AI may propose an authorized test conversation, or I may specify one myself; I must confirm the exact target before sending): [verified conversation]
+I approve this exact test message: [full message including nonce]
+I authorize Remote Desktop Commander, Windows PowerShell and Windows UI Automation to send this approved message to the approved target exactly once and verify the actual reply, within the available tool permissions. Do not install extensions or extra tools, resend if the result is unclear, or bypass tool restrictions or approval prompts.
+
+If the tool requires another confirmation, review and confirm only the same scope. Repeated approval does not expand authority or increase the send limit. If the target or text changes before sending, stop and request new approval. If a send was attempted or its outcome is unknown, verify read-only only; never resend.
+
+This approval applies to the specified sending client only; no additional client or parallel writer is authorized.
