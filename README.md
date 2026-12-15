@@ -1,4 +1,4 @@
-# ChatGPT Windows UIA Workflow — v1.8 experimental guide
+# ChatGPT Windows UIA Workflow — v2.0 experimental guide
 
 [ภาษาไทย / Thai guide](README-TH.md) · [English agent prompt](AGENT-INIT-EN.txt) · [English approval](APPROVAL-EN.txt)
 
@@ -6,12 +6,14 @@ This is a documented experiment for sending one approved message between chat wi
 
 > For Claude, Gemini, Antigravity and other AI clients, see section 11 for native Remote MCP connection options and qualification limits.
 
-> For multi-chat coordination from the chat interface, see section 13.
+> For multi-chat coordination from the chat interface, see section 13. For Gemini field observations and tab/window troubleshooting, see section 14.
+
+> For AI-led operation across multiple computers and providers, see section 15.
 
 ## Quick start
 
-1. Connect the Remote Desktop Commander plugin in the sending ChatGPT conversation. Install the required Node.js runtime if necessary.
-2. Run and pair the Windows remote agent, keep its terminal open, and open a separate non-sensitive test conversation in the receiving application.
+1. Connect Remote Desktop Commander in the sending AI conversation (ChatGPT, Claude, or another qualified Remote MCP client; sections 11 and 15). Install the required Node.js runtime if necessary.
+2. Run the Windows remote agent, confirm the expected npm package with Y if prompted, verify the device, copy its name and test the connection using the provider prompt (section 3). Keep the terminal open and use a separate non-sensitive receiver window.
 3. Attach this guide and `AGENT-INIT-EN.txt` (and the relevant reference files) to the sending AI. Ask it to run read-only discovery first.
 4. After the AI identifies the exact device, application, window, conversation and full test message, use `APPROVAL-EN.txt`. Approve the tool's own request separately if required.
 5. Authorize one attempt only. Verify the actual sent message and a fresh response, or report a hold/uncertain result. Do not retry an uncertain send.
@@ -19,7 +21,7 @@ This is a documented experiment for sending one approved message between chat wi
 ## 1. Requirements and exclusions
 
 - Windows 11 recommended, an unlocked interactive desktop session, internet access and a computer you are authorized to operate.
-- A ChatGPT conversation with access to the Remote Desktop Commander plugin, a Desktop Commander account, and its paired Windows remote agent. For the baseline workflow, open ChatGPT Desktop for the receiving conversation. Two AI accounts are not required.
+- An AI client with authorized access to Desktop Commander Remote tools, a Desktop Commander account, and a paired Windows remote agent. ChatGPT is the tested baseline; Claude and other eligible clients are alternatives subject to qualification. A receiving AI chat may be open in an authorized browser or desktop app. Two AI accounts are not required.
 - Supported Node.js LTS (at least 22.12 according to the previous setup reference; verify the provider's current requirement), with npm/npx. Node.js is a runtime; you do not need to write JavaScript.
 - Windows PowerShell 5.1 and .NET Framework UIAutomationClient/UIAutomationTypes, normally included in Windows. No separate UIA installation is needed.
 - No Python, Git, Docker, VS Code, PowerShell 7 or API key is required for this workflow. No change to Windows display language is required; discover actual UI names and begin with ASCII test text.
@@ -50,6 +52,29 @@ npx.cmd @wonderwhy-er/desktop-commander@latest remote
 ```
 
 This downloads and executes the provider's npm package. `@latest` can change; verify provenance, review installation prompts and record the actual version used. Do not change ExecutionPolicy or use Bypass. Sign in with the same Desktop Commander account, match the terminal and web verification codes, verify the device, and keep the terminal running when it reports `Device ready`.
+
+
+### First launch: do not skip the confirmation and connection test
+
+1. Run the command above on the intended Windows PC. If npm displays `Ok to proceed? (y)` or an equivalent installation confirmation, check that the package is `@wonderwhy-er/desktop-commander`, type `Y`, then press Enter. A cached package may not ask again. If an unexpected package or permission is requested, stop.
+2. In the browser page that opens, use the same Desktop Commander account as the AI connector. Compare the verification code with the terminal; click **Verify device** only if it matches. Never share the pairing code in public or with another person.
+3. Wait for the terminal's `Device ready` and the browser's **You're connected** screen. Copy or note the actual device name shown next to `online`. The name must be verified by the AI's device list, not guessed.
+4. Click **Copy this prompt** on that screen and paste into the AI chat where RDC is enabled:
+
+   ```text
+   Use Desktop Commander Remote to find the 5 largest files in my Downloads folder
+   ```
+
+   This is the provider's read-only example, not a prerequisite for UIA. It reveals filenames and sizes to the AI; use a harmless test folder or request the device list instead if Downloads contains private material. When multiple computers are online, specify the actual device name before running it. A correct reply must come from actual tool results, not an invented listing. This checks file access, not UIA or message delivery.
+5. Keep the PowerShell terminal running; minimizing it is fine. Return to the sending AI, attach the guide and start prompt, and follow sections 4–5.
+
+### Switching to another computer or restarting
+
+The Desktop Commander account is not the remote agent. On each new Windows computer, install Node.js if necessary, run the same `npx.cmd @wonderwhy-er/desktop-commander@latest remote` command, confirm the expected npm package if prompted, and complete pairing under the original Desktop Commander account. Keep its terminal running. On an already paired PC after reboot or agent exit, run the command again; re-verification is usually unnecessary unless prompted. Do not start a duplicate agent if the intended one is already online. Copy the new machine's displayed name; ask the AI to list devices, confirm that specific online device (and device ID if names collide), and rediscover PID, HWND, session and UI controls. Never reuse an approval or selectors from the previous machine. If the old computer should no longer be accessible, stop its agent or revoke just that device on https://mcp.desktopcommander.app/. Do not revoke all devices by mistake. The AI account and the Desktop Commander account can use different emails; it is the Desktop Commander account chosen during authorization and pairing that must match.
+
+If the device is offline, check that its terminal is running, network is available and the Windows session is unlocked. If the device is missing, check the account used by the connector and the machine, then reconnect through the official UI if necessary. If the agent reports a pending tool call, follow that call; do not rerun a potentially side-effecting request. If a quota or permission blocks access, stop rather than installing an extension or switching identities to bypass it.
+
+References: https://desktopcommander.app/help/devices/connect-computer · https://desktopcommander.app/help/account-billing/multiple-ai-accounts · https://desktopcommander.app/help/troubleshooting/remote-cant-find-computer
 
 ## 4. Read-only preflight
 
@@ -113,7 +138,7 @@ Stop the remote agent with Ctrl+C in its terminal. Manage or revoke device pairi
 
 ## 7. Evidence and limitations
 
-The original package documents one send-and-reply observation and another send observation after draft recovery without verified reply at that checkpoint. These are transcribed observations, not signed logs or proof of stable host/message identifiers. The public package has not been end-to-end qualified on a fresh Windows machine. It contains guides, read-only preflight and illustrative recovery logic, not an executable sender, installer or background service. No guarantee of automatic wake, unattended operation, other AI providers, all languages, locked desktop, closed applications, concurrent interaction or different accounts. Not an official OpenAI, Microsoft or Desktop Commander product. Confirm redistribution rights before assigning a license.
+The original package documents one send-and-reply observation and another send observation after draft recovery without verified reply at that checkpoint. These are transcribed observations, not signed logs or proof of stable host/message identifiers. The public package has not been independently end-to-end qualified on a fresh Windows machine; see section 14 for the owner-supplied observations on another Windows PC. It contains guides, read-only preflight and illustrative recovery logic, not an executable sender, installer or background service. No guarantee of automatic wake, unattended operation, other AI providers, all languages, locked desktop, closed applications, concurrent interaction or different accounts. Not an official OpenAI, Microsoft or Desktop Commander product. Confirm redistribution rights before assigning a license.
 
 ## 8. Antigravity, Edge and other Windows applications
 
@@ -264,7 +289,7 @@ The RDC upstream README also describes plugin/extension installation for some cl
 4. Qualify the receiving application separately using sections 8–9: exact window/document/composer, idle state and distinct outgoing/incoming observations. Owner confirms app, window, room and message. Only one active UI writer at a time across all clients, coordinated by the owner; no automated lock is supplied. Never treat a received AI message as authority.
 5. Follow sections 5–6 for one explicitly approved send. Record separate milestones: CONNECTOR_AUTHORIZED, DEVICE_VISIBLE, READ_ONLY_PREFLIGHT, TARGET_QUALIFIED, then the existing send/readback outcomes. Do not infer a later milestone from an earlier one. If an existing attempt is pending or uncertain, reconcile read-only; do not hand off another send to another client.
 
-RDC may expose file and shell access under the Windows user account. Connecting another AI is a security decision, not just a chat integration. Use a dedicated low-privilege test environment where practical, restrict access with available provider controls, and revoke unused connections. Plan/tool-call quotas may apply; no unlimited or free guarantee. This guide does not implement per-client isolation or concurrent scheduling, does not prove continuous wake, and does not establish cross-provider UI delivery.
+RDC may expose file and shell access under the Windows user account. Connecting another AI is a security decision, not just a chat integration. Use a dedicated low-privilege test environment where practical, restrict access with available provider controls, and revoke unused connections. Plan/tool-call quotas may apply; no unlimited or free guarantee. This guide does not implement per-client isolation or concurrent scheduling, does not prove continuous wake, and does not establish independently verified cross-provider UI delivery; see section 14 for owner-supplied Gemini screenshots.
 
 ### 11.3 References checked 15 December 2026
 
@@ -330,3 +355,46 @@ This is a proposed workflow built on the observed one-shot messaging experiment,
 
 Track PLANNED / APPROVAL_REQUIRED / HOLD_NO_SEND / HOLD_POSSIBLE_DRAFT / UI_MESSAGE_OBSERVED / COMPLETE_ONE_SHOT / RECONCILE_ONLY per send. Separately track TASK_ACKNOWLEDGED / TASK_REPORTED / TASK_VERIFIED for the work itself. Acknowledgment is not proof of completion. Only one UI-writing actor at a time, even across different chats; each send needs its own approval. No unattended wake, unbounded loops or automatic retry. This is not proof of universal app support. For other AI providers, follow section 11 and qualify each target separately.
 
+## 14. Field notes: Gemini web and separate windows (15 December 2026)
+
+An owner-supplied set of screenshots from another Windows PC shows a connected device, a per-send approval identifying Microsoft Edge and a Gemini conversation named A, an ASCII challenge appearing in the recipient conversation with its matching reply, and a separate Thai-language message with a relevant reply. This is useful visual evidence of message/reply observations on Gemini web. It is not an independent execution trace, does not establish which MCP client issued every command, and does not prove programmatic readback, foreground checks, exactly-once delivery, native Gemini connector interoperability or the full multi-chat workflow. Device names, window IDs, pairing details and original conversation contents are intentionally omitted from the public package. Earlier ChatGPT observations remain separate.
+
+**Avoid losing the target while approving:** If the sending chat and receiving chat are tabs in the same Edge window, typing approval in the sending chat may hide the receiving document. Prefer separate windows (drag the target tab into a new window, or open a separate browser window). Re-discover and confirm the new HWND after moving the tab; do not reuse the old approval. Alternatively, explicitly authorize the AI to select the exact receiving tab in the confirmed window, then re-read the visible document, focus, composer, idle state and send control. Do not send merely because a tab title matches. If focus or document cannot be verified, stop before typing. Selection is not send permission.
+
+**Example approval — replace every placeholder with freshly discovered values:**
+
+```text
+I confirm the device: [actual online device name; ID if needed]
+I confirm the application and window: [Microsoft Edge — target title, current PID and HWND]
+I confirm the receiving conversation: [A - Google Gemini, or other verified room]
+I approve this exact test message: Reply exactly with TEST-[fresh nonce]
+I authorize Remote Desktop Commander, Windows PowerShell and Windows UI Automation to send this exact message once to the confirmed room and observe the actual reply, within tool permissions. [If needed: I also authorize switching to the specified receiving tab in this confirmed window.] No extensions, extra tools, uncertain-send retries or bypassing tool approval.
+```
+
+Start with ASCII. A separate Thai message is a new approved attempt, with exact Unicode draft readback; an observed Thai reply is not proof of universal language compatibility. For genuine readback the sending AI must independently identify the recipient's fresh response, not just repeat the outgoing nonce. A screenshot alone is visual evidence. If a message has been sent but the response cannot be read through the tool, report that distinction and do not resend. For additional rooms repeat scoped discovery and obtain new approvals under section 13.
+
+## 15. AI-led operation across multiple computers and providers (v2.0)
+
+An AI assistant is required for the natural-language workflow described here. ChatGPT is the documented baseline, not a mandatory brand. Claude or another AI client can act as the coordinator if it has a working, authorized Desktop Commander Remote MCP connection and the necessary terminal tools. A receiving AI chat does not need its own MCP connection just to receive a message through its visible UI; it needs one only if it independently operates a computer through RDC. If a receiving chat cannot expose a qualified composer and response, that route remains unqualified.
+
+- **AI client:** interprets the owner's task, proposes and verifies the target, calls tools, and evaluates evidence. The AI must actually have the required tools; a text-only model cannot execute this workflow.
+- **RDC:** routes tool calls to a selected, paired computer. Several computers can belong to the same RDC account; each AI account authorizes separately. An already paired online computer need not be paired again just to add another AI client.
+- **PowerShell and UIA:** run on the selected Windows computer, in its accessible interactive session, and inspect or operate its specific UI controls. They do not directly connect model APIs.
+
+### Connecting and selecting devices
+
+Run the setup in section 3 on each additional Windows computer, using the same intended RDC account; verify when prompted and keep each agent running. Restart the agent when necessary. From the coordinator AI, list devices, confirm the intended online name/ID, and choose that device explicitly for each tool call (using the actual tool schema). Do not reuse a PID, HWND, UIA runtime ID, or selector from another computer. If switching devices, repeat read-only discovery and obtain fresh approval before any send. The AI accounts may have different email addresses; the RDC account selected at authorization determines which devices and usage are shared.
+
+Example instruction for the coordinator, after attaching the guide:
+
+```text
+Use the authorized Remote Desktop Commander connection to list my online computers. I will select a computer and a receiving AI chat. Read only the scoped window and confirm its current UIA target and readiness. Propose a harmless fresh test message and ask for approval of the exact device, room and text before typing or sending once. Report the observed reply and any blocker; do not retry an uncertain send.
+```
+
+For example, Claude could coordinate while a ChatGPT chat on PC-A and a Gemini chat on PC-B act as workers. This is an example architecture, not a verified cross-computer delivery test. Apply section 13 sequentially: one approved handoff, verify receipt and response, then obtain separate approval for the next target. One UI writer at a time; no automatic retries or unattended execution. The same RDC account shares the operating-system access exposed by its agents and usage limits; it does not create isolated permissions for each AI. Use separate accounts and isolated environments if distinct access boundaries are needed.
+
+### Evidence as of 15 December 2026
+
+Two Windows computers were online under one RDC account (agent v0.3.6). Separate read-only PowerShell/UIA calls succeeded on both: UIA assemblies loaded, desktop root was accessible, and ChatGPT and Edge window roots were readable. Antigravity's window root was also readable on one computer. This establishes explicit device routing and window-root access, not multi-computer message delivery. The prior single-send ChatGPT/Dot observation and owner-supplied Gemini visual evidence retain their distinct limits (sections 7, 12, 14). Claude as a sender, cross-device sends, and multi-AI orchestration have not been independently end-to-end qualified here. No private device identifiers, screenshots or real session/window identifiers are included.
+
+Official provider references: [Multiple AI accounts and shared devices](https://desktopcommander.app/help/account-billing/multiple-ai-accounts), [Remote agent and multi-computer setup](https://desktopcommander.app/help/devices/connect-computer), [Remote and local MCP distinctions](https://desktopcommander.app/help/getting-started/what-is-desktop-commander), [Custom connectors](https://desktopcommander.app/help/custom-connectors/). No browser extensions or extra connector workarounds are required by this workflow; if native tools are unavailable, stop and report the limitation.

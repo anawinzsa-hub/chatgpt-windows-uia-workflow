@@ -1,8 +1,8 @@
 Use only after the AI proposes the exact target and full test message. Fill in or confirm real values before submitting.
 
 I confirm the device: [actual device name or ID]
-I confirm the application and window: [actual verified application/window]
-I confirm the receiving conversation (the AI may propose an authorized test conversation, or I may specify one myself; I must confirm the exact target before sending): [verified conversation]
+I confirm the application and window: [actual verified application/window, current PID and HWND]
+I confirm the receiving conversation (the AI may propose an authorized test conversation, or I may specify one myself; I must confirm the exact target before sending): [verified conversation; explicitly authorize selection of this exact tab if needed]
 I approve this exact test message: [full message including nonce]
 I authorize Remote Desktop Commander, Windows PowerShell and Windows UI Automation to send this approved message to the approved target exactly once and verify the actual reply, within the available tool permissions. Do not install extensions or extra tools, resend if the result is unclear, or bypass tool restrictions or approval prompts.
 
@@ -11,3 +11,7 @@ If the tool requires another confirmation, review and confirm only the same scop
 This approval applies to the specified sending client only; no additional client or parallel writer is authorized.
 
 For multiple chats, use a new approval for each exact target and message. An approved workflow plan is not approval for future sends.
+
+Device and tab rule (v2.0): confirm the actual online device name/ID, current application/window (PID/HWND) and receiving conversation. When switching computers, do fresh read-only discovery and obtain new approval; never reuse old selectors. If the receiving tab is hidden, ask the owner to separate windows or explicitly authorize selection of that exact tab, then verify document and focus again. No tab switch or sending without appropriate authorization. A new HWND or changed target requires fresh approval. See sections 3 and 14.
+
+Confirm the sending AI client: [actual client/conversation]. Device changes or sender changes require fresh scope and approval; unresolved sends remain read-only reconciliation only.

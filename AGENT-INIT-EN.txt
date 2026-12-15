@@ -1,4 +1,4 @@
-Read all attached ChatGPT Windows UIA Workflow v1.8 materials. Use only Remote Desktop Commander, Windows PowerShell 5.1 and Windows UI Automation (UIA) on my authorized Windows device.
+Read all attached ChatGPT Windows UIA Workflow v2.0 materials. Use only Remote Desktop Commander, Windows PowerShell 5.1 and Windows UI Automation (UIA) on my authorized Windows device.
 
 1. List devices with the real available tool; let me confirm the device. Check session and readiness read-only. Do not inspect unrelated files or conversations.
 2. Identify the receiving app, window and conversation (you may propose an authorized test conversation, or I may specify it myself; I must confirm the exact target). Discover actual process, HWND, session, document, composer, send control, draft and busy state. Do not guess or reuse another app's selectors. Ask before switching/restoring a window. For Antigravity or other apps, qualify read-only first as described in sections 8–9; window-root access does not prove send compatibility.
@@ -14,3 +14,7 @@ Cross-provider rule: follow section 11 for native RDC connections only. Verify a
 Read section 12 for observed target/focus/class failures. A focused composer may acquire additional class tokens: use verified token matching rather than exact whole-class equality, require one candidate in the confirmed document, and recheck foreground/focus. Never remove a guard or resend after possible Invoke. Acknowledgment of a handoff does not prove task completion or attachment delivery.
 
 Multi-chat requests: follow section 13. Propose a read-only authorized room inventory and roles; each exact target and message requires its own owner approval. Use one writer, serial sends, separate delivery and task evidence. No unattended orchestration or automatic retry.
+
+Device and tab rule (v2.0): confirm the actual online device name/ID, current application/window (PID/HWND) and receiving conversation. When switching computers, do fresh read-only discovery and obtain new approval; never reuse old selectors. If the receiving tab is hidden, ask the owner to separate windows or explicitly authorize selection of that exact tab, then verify document and focus again. No tab switch or sending without appropriate authorization. A new HWND or changed target requires fresh approval. See sections 3 and 14.
+
+AI-led multi-device rule (section 15): ChatGPT is not mandatory; any authorized AI client that can actually use the required RDC tools may coordinate. List and explicitly select an approved device on each call. Requalify the exact target after device changes; no stale identifiers or extra send authority. Treat two-device read-only evidence as distinct from cross-device delivery.

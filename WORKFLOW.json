@@ -1,5 +1,5 @@
 {
-  "schema": "chatgpt-windows-uia-workflow-v1.8",
+  "schema": "chatgpt-windows-uia-workflow-v2.0",
   "mode": "ONE_SHOT_ONLY",
   "states": [
     {
@@ -96,14 +96,18 @@
     "ownerMaySpecifyRoom": true,
     "ownerMustConfirmExactRoom": true,
     "inspectUnrelatedRooms": false,
-    "ownerMustConfirmExactAppAndWindow": true
+    "ownerMustConfirmExactAppAndWindow": true,
+    "explicitTabSelectionApproval": true,
+    "revalidateVisibleDocumentAfterSwitch": true,
+    "newWindowRequiresFreshApproval": true
   },
   "approval": {
     "exactDeviceRoomMessage": true,
     "beforeTyping": true,
     "toolApprovalSeparate": true,
     "repeatApprovalDoesNotIncreaseAuthorityOrSendLimit": true,
-    "uncertainSendNeverRetry": true
+    "uncertainSendNeverRetry": true,
+    "currentPidAndHwndConfirmed": true
   },
   "pendingToolResult": {
     "followOriginalPidOrCallId": true,
@@ -143,6 +147,18 @@
       "independentForegroundProbePerformed": false,
       "fileTransferVerified": false,
       "publicationVerified": false
+    },
+    "ownerSuppliedGeminiScreenshots": {
+      "date": "2026-12-15",
+      "differentWindowsPCReported": true,
+      "connectedScreenObserved": true,
+      "asciiChallengeAndMatchingReplyVisible": true,
+      "thaiMessageAndRelevantReplyVisible": true,
+      "independentToolTrace": false,
+      "programmaticReadbackVerified": false,
+      "nativeGeminiConnectorVerified": false,
+      "exactlyOnceVerified": false,
+      "personalIdentifiersIncluded": false
     }
   },
   "remoteMcpCompatibility": {
@@ -190,5 +206,42 @@
     "newServiceOrQueue": false,
     "onAmbiguity": "HOLD_NO_SEND",
     "onUncertainSubmission": "RECONCILE_ONLY"
+  },
+  "setup": {
+    "ownerRunsAgentOnEachDevice": true,
+    "npmYOnlyIfExpectedPackagePrompted": true,
+    "verifyMatchingCodeWhenPrompted": true,
+    "copyOnlineDeviceName": true,
+    "providerReadOnlyPrompt": "Use Desktop Commander Remote to find the 5 largest files in my Downloads folder",
+    "downloadsTestOptionalPrivacyAware": true,
+    "deviceListAndExactConfirmation": true,
+    "restartAgentAfterExitOrReboot": true,
+    "sameDesktopCommanderAccount": true,
+    "freshDiscoveryAndApprovalOnDeviceChange": true,
+    "duplicateAgentAllowed": false
+  },
+  "aiLedMultiDevice": {
+    "aiRequiredForNaturalLanguageWorkflow": true,
+    "chatgptRequired": false,
+    "senderRequiresAuthorizedRdcTools": true,
+    "receiverNeedsMcpForReceivingUiMessage": false,
+    "receiverRequiresOwnToolAuthorizationForIndependentRdcUse": true,
+    "explicitDeviceSelectionPerCall": true,
+    "freshDiscoveryAndApprovalOnDeviceOrSenderChange": true,
+    "reuseDeviceSpecificSelectors": false,
+    "sharedRdcAccountHasPerAiIsolation": false,
+    "observedReadOnly": {
+      "date": "2026-12-15",
+      "windowsDevices": 2,
+      "agentVersion": "0.3.6",
+      "uiaAndDesktopRootReadableOnBoth": true,
+      "chatgptAndEdgeWindowRootsReadableOnBoth": true,
+      "antigravityWindowRootReadableOnOne": true
+    },
+    "claudeSenderEndToEndVerified": false,
+    "crossDeviceDeliveryVerified": false,
+    "multiAiEndToEndVerified": false,
+    "containsPrivateDeviceIdentifiers": false,
+    "screenshotsIncluded": false
   }
 }
